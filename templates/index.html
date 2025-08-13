@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section id="home" class="hero">
+    <div class="hero-content">
+        <div class="hero-text">
+            <h1>Hi, I'm <span class="highlight">T Revanth Kumar</span></h1>
+            <p class="tagline">Web Developer | UI/UX Designer</p>
+            <p class="description">
+                I create modern and responsive web applications with a focus on clean design, 
+                smooth user experience, and functional backend systems.
+            </p>
+            <a href="#projects" class="btn">View My Work</a>
+        </div>
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='images/revanthPhoto.jpg') }}" alt="Revanth Kumar">
+            <!-- <img src="revanthPhoto.jpg" alt="revanth kumar"> -->
+        </div>
+    </div>
+</section>
+<section id="about" class="about">
+    <div class="about-content">
+        <div class="about-image">
+            <img src="{{ url_for('static', filename='images/revanthPhoto.jpg') }}" alt="About Me">
+             <!-- <img src="revanthPhoto.jpg" alt="revanthKumar"> -->
+        </div>
+        <div class="about-text">
+            <h2>About Me</h2>
+            <p>
+                I am T Revanth Kumar, a passionate Web Developer and UI/UX Designer with a keen eye 
+                for creating visually appealing, user-friendly websites. I enjoy working with 
+                technologies like <strong>Python, Flask, HTML, CSS, JavaScript, and SQL</strong>.
+            </p>
+            <p>
+                My goal is to blend creativity with functionality, building web solutions 
+                that not only look great but also deliver smooth user experiences.
+            </p>
+            <a href="#contact" class="btn">Get in Touch</a>
+        </div>
+    </div>
+</section>
+<section id="projects" class="projects">
+    <div class="projects-container">
+        <h2>My Projects</h2>
+        <div class="project-grid">
+
+            <div class="project-card">
+                <h3>Credit Card Fraud Detection (VAEGAN)</h3>
+                <p>
+                    A machine learning model using Variational Autoencoder and GAN to detect fraudulent 
+                    transactions with high accuracy.
+                </p>
+                <a href="#" class="btn">View Details</a>
+            </div>
+
+            <div class="project-card">
+                <h3 class="pW">Portfolio Website</h3>
+                <p>
+                    A personal portfolio built using Flask, HTML, CSS, and JavaScript to showcase my 
+                    projects and skills.
+                </p>
+                <br>
+                <a href="#" class="btn">View Details</a>
+            </div>
+
+            <div class="project-card">
+                <h3>E-commerce Website (Figma)</h3>
+                <p>
+                    A modern and responsive e-commerce website design prototype created using Figma, 
+                    focused on user experience and UI aesthetics.
+                </p>
+                <a href="#" class="btn">View Design</a>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- CONTACT -->
+    <section id="contact" class="contact">
+    <div class="contact-container">
+        <h2>Contact Me</h2>
+        <form action="/contact" method="POST" class="contact-form">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Write your message" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Send Message</button>
+        </form>
+    </div>
+</section>
+
+{% endblock%}

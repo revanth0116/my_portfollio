@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Home{% endblock%}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+    <nav class="navbar">
+        <div class="logo">Revanth Kumar</div>
+        <div class="menu-toggle" id="menu-toggle">&#9776;</div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <!-- <div class="menu-toggle" id="menu-toggle">&#9776;</div> -->
+    </nav>
+</header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p class="footer">&copy; 2025 My Portfolio</p>
+    </footer>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+    const menuBtn = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuBtn.addEventListener("click", function() {
+        navLinks.classList.toggle("show");
+    });
+});
+</script>
+
+</body>
+</html>
